@@ -13,9 +13,9 @@ class TestLoginUser:
             "password": user_data["password"]
         })
             assert response.status_code == 200
-            for field in ["success", "accessToken", "refreshToken", "user"]:
+            for field in Data.REQUIRED_FIELDS:
                 assert field in response.json()
-            for user in ["email", "name"]:
+            for user in Data.REQUIRED_FIELDS_USER:
                 assert user in response.json()['user']
 
 
@@ -28,7 +28,7 @@ class TestLoginUser:
             response = Metods.auth_user({"email": email, "password": wrong_password})
             assert response.status_code == 401
             assert response.json()["success"] is False
-            assert response.json()["message"] == "email or password are incorrect"
+            assert response.json()["message"] == Data.ERROR_EMAIL_OR_PASSWORD_ARE_INCORRECT
 
 
 

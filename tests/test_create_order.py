@@ -8,8 +8,7 @@ class TestCreateOrder:
     def test_create_order_authorized(self, auth_user):
         token = auth_user["access_token"]
         headers = {"Authorization": token}
-        ingredients = ["61c0c5a71d1f82001bdaaa6d", "61c0c5a71d1f82001bdaaa6f"]
-        body = {"ingredients": ingredients}
+        body = {"ingredients": Data.INGREDIENTS}
         with allure.step("Создать заказ с токеном"):
             response = Metods.create_order(headers=headers, data=body)
             assert response.status_code == 200
@@ -19,8 +18,7 @@ class TestCreateOrder:
 
     @allure.title("Создание заказа без авторизации с ингредиентами")
     def test_create_order_unauthorized(self):
-        ingredients = ["61c0c5a71d1f82001bdaaa6d", "61c0c5a71d1f82001bdaaa6f"]
-        body = {"ingredients": ingredients}
+        body = {"ingredients": Data.INGREDIENTS}
         with allure.step("Создать заказ без токена"):
             response = Metods.create_order(headers={}, data=body)
             assert response.status_code == 200
@@ -45,8 +43,6 @@ class TestCreateOrder:
     def test_create_order_with_invalid_ingredient(self, auth_user):
         token = auth_user["access_token"]
         headers = {"Authorization": token}
-        invalid_ingredient_id = "invalid_hash_123"
-        ingredients = [invalid_ingredient_id]
         with allure.step("Создать заказ с невалидным ингредиентом"):
-            response = Metods.create_order(headers=headers, data={"ingredients": ingredients})
+            response = Metods.create_order(headers=headers, data={"ingredients": Data.INVALID_INGREDIENTS})
             assert response.status_code == 500
